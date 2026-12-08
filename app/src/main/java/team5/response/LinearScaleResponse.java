@@ -1,0 +1,43 @@
+package team5.response;
+
+import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
+
+public class LinearScaleResponse extends Response{
+    private static final long serialVersionUID = 5L;
+    private int selection;
+
+	@Override
+	public String toString() {
+		return selection + "";
+	}
+
+    public LinearScaleResponse(int selection) {
+        this.selection = selection;
+    }
+
+
+	@Override
+	public boolean equals(Response other) {
+		if (!(other instanceof LinearScaleResponse)) {
+			return false;
+		}
+		LinearScaleResponse o = (LinearScaleResponse) other;
+		return selection == o.selection;
+	}
+
+	@Override
+	public String tabulate(List<Response> responses) {
+		HashMap<Integer, Integer> counts = new HashMap<>();
+		for (Response res : responses) {
+			Integer i = ((LinearScaleResponse) res).selection;
+			counts.put(i, counts.getOrDefault(i, 0) + 1);
+		}
+		StringBuilder str = new StringBuilder();
+		for (Map.Entry e : counts.entrySet()) {
+			str.append(e.getKey() + ": " + e.getValue() + "\n");
+		}
+		return str.toString();
+	}
+}
